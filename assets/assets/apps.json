@@ -1,0 +1,39 @@
+[
+  {
+    "id": "yt-playlist-downloader",
+    "name": "YT Playlist Downloader",
+    "platform": "windows",
+    "version": "v1.0.0",
+    "size": "20.5 MB",
+    "updated": "Dec 26, 2026",
+    "icon": "🎬",
+    "shortDesc": "Download full YouTube playlists and videos quickly on Windows with clean quality options.",
+    "fullDesc": "A fast, lightweight desktop tool built for Windows to grab entire YouTube playlists and single videos without clutter or pop-ups.",
+    "requirements": "Windows 10 / 11 (64-bit)",
+    "sha256": "a6cd6031ac3184e439909dc74c736",
+    "downloadUrl": "https://github.com/Hacker466-coder/Sheraz-Developer/releases/download/v1.0.0/YTPlaylistDownloader.exe",
+    "changelog": [
+      "Initial public release for Windows",
+      "Playlist and single video download support",
+      "Lightweight standalone executable"
+    ]
+  },
+  {
+    "id": "smart-status-saver",
+    "name": "Android App (Coming Soon)",
+    "platform": "android",
+    "version": "v1.0.0",
+    "size": "—",
+    "updated": "Dec 28, 2026",
+    "icon": "📱",
+    "shortDesc": "Replace this entry with your uploaded Android APK details and GitHub Release link.",
+    "fullDesc": "Add your Android app description, minimum Android version, and latest release notes right here inside assets/apps.json.",
+    "requirements": "Android 8.0 or higher",
+    "sha256": "Paste real SHA-256 hash after release",
+    "downloadUrl": "#",
+    "changelog": [
+      "Upload your .apk to GitHub Releases",
+      "Copy direct download link into apps.json"
+    ]
+  }
+]
