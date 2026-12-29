@@ -19,21 +19,20 @@
     ]
   },
   {
-    "id": "Together",
+    "id": "together",
     "name": "Together",
     "platform": "android",
-    "version": "v1.0",
-    "size": "34Mb",
+    "version": "v1.0.0",
+    "size": "34 MB",
     "updated": "Dec 28, 2026",
-    "icon": "📱",
-    "shortDesc": "Social chat, feeds, and Watch Together synced video app for Android."
- ",
+    "icon": "🤝",
+    "shortDesc": "Social chat, feeds, and Watch Together synced video app for Android.",
     "fullDesc": "Together is an Android social messaging and entertainment app by Sheraz Developer that brings WhatsApp-style chat, Facebook-style feeds, and synchronized Watch Together video sessions into one place.",
     "requirements": "Android 8.0 or higher",
     "sha256": "Paste real SHA-256 hash after release",
     "downloadUrl": "https://github.com/Hacker466-coder/Sheraz-Developer/releases/download/Together-v1.0/Together.apk",
     "changelog": [
-      "Upload your .apk to GitHub Releases",
+      "Upload your apk to GitHub Releases",
       "Copy direct download link into apps.json"
     ]
   }
