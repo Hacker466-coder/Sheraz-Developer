@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps — SHERAZ DEVELOPER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">⚡</span>
+        <span>SHERAZ DEVELOPER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html" class="active">Apps</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 34px;">
+    <h1 style="margin:0 0 8px; font-size:2rem;">All Applications</h1>
+    <p style="margin:0 0 22px; color:var(--muted);">Search and filter official Android APKs and Windows tools.</p>
+
+    <div class="card" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:24px;">
+      <input id="search" class="input" style="flex:1; min-width:220px;" type="text" placeholder="Search apps..." />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" data-filter="all">All</button>
+        <button class="btn btn-ghost" data-filter="windows">Windows</button>
+        <button class="btn btn-ghost" data-filter="android">Android</button>
+      </div>
+    </div>
+
+    <div id="apps-grid" class="grid-2"></div>
+
+    <footer class="footer">
+      <span>© 2026 SHERAZ DEVELOPER</span>
+      <a href="guides.html">Need help installing?</a>
+    </footer>
+  </main>
+
+  <script>
+    let allApps = [];
+    let currentFilter = 'all';
+
+    function render() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = allApps.filter(app => {
+        const matchPlatform = currentFilter === 'all' || app.platform === currentFilter;
+        const matchQuery = !q || app.name.toLowerCase().includes(q) || app.shortDesc.toLowerCase().includes(q);
+        return matchPlatform && matchQuery;
+      });
+
+      const grid = document.getElementById('apps-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--muted);">No matching apps found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const isWin = app.platform === 'windows';
+        return `
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div style="font-size:1.8rem; width:50px; height:50px; border-radius:14px; display:grid; place-items:center; background:rgba(255,255,255,0.06); border:1px solid var(--border);">${app.icon}</div>
+                <div>
+                  <h3 style="margin:0;">${app.name}</h3>
+                  <div style="color:var(--muted); font-size:0.82rem; margin-top:3px;">${app.version} • ${app.size} • ${app.updated}</div>
+                </div>
+              </div>
+              <span class="badge ${isWin ? 'badge-windows' : 'badge-android'}">${isWin ? 'Windows' : 'Android'}</span>
+            </div>
+            <p style="margin:0; color:var(--muted); font-size:0.93rem; line-height:1.5;">${app.shortDesc}</p>
+            <div style="display:flex; gap:10px; margin-top:auto; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="app.html?id=${encodeURIComponent(app.id)}">Open Page</a>
+              ${app.downloadUrl && app.downloadUrl !== '#'
+                ? `<a class="btn btn-ghost" href="${app.downloadUrl}">Direct Download</a>`
+                : `<span class="badge">Coming Soon</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', render);
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(b => {
+          b.className = b === btn ? 'btn btn-primary' : 'btn btn-ghost';
+        });
+        render();
+      });
+    });
+
+    fetch('assets/apps.json').then(r => r.json()).then(data => {
+      allApps = data;
+      render();
+    });
+  </script>
+</body>
+</html>

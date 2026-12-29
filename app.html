@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Details — SHERAZ DEVELOPER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">⚡</span>
+        <span>SHERAZ DEVELOPER</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html" class="active">Apps</a>
+        <a href="guides.html">Guides</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 30px;">
+    <a href="apps.html" style="color:var(--muted); font-size:0.9rem;">← Back to All Apps</a>
+    <div id="detail-root" style="margin-top:18px;"></div>
+
+    <footer class="footer">
+      <span>© 2026 SHERAZ DEVELOPER</span>
+      <a href="guides.html">Installation & Safety Guide</a>
+    </footer>
+  </main>
+
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    fetch('assets/apps.json').then(r => r.json()).then(apps => {
+      const app = apps.find(a => a.id === id) || apps[0];
+      if (!app) {
+        document.getElementById('detail-root').innerHTML = `<div class="card">App not found.</div>`;
+        return;
+      }
+      document.title = `${app.name} — SHERAZ DEVELOPER`;
+      const isWin = app.platform === 'windows';
+      document.getElementById('detail-root').innerHTML = `
+        <div class="card" style="padding:28px;">
+          <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;">
+            <div style="display:flex; gap:16px; align-items:center;">
+              <div style="font-size:2.4rem; width:68px; height:68px; border-radius:18px; display:grid; place-items:center; background:rgba(255,255,255,0.06); border:1px solid var(--border);">${app.icon}</div>
+              <div>
+                <span class="badge ${isWin ? 'badge-windows' : 'badge-android'}">${isWin ? 'Windows' : 'Android'}</span>
+                <h1 style="margin:8px 0 4px; font-size:1.9rem;">${app.name}</h1>
+                <div style="color:var(--muted); font-size:0.9rem;">${app.version} • ${app.size} • Updated ${app.updated}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              ${app.downloadUrl && app.downloadUrl !== '#'
+                ? `<a class="btn btn-primary" href="${app.downloadUrl}">⬇ Download ${isWin ? '.exe' : '.apk'}</a>`
+                : `<span class="badge">Download Coming Soon</span>`}
+              <button class="btn btn-ghost" onclick="navigator.clipboard.writeText(location.href); this.textContent='Copied!';">Share Link</button>
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:24px 0;" />
+
+          <div class="grid-2">
+            <div>
+              <h3 style="margin-top:0;">About this app</h3>
+              <p style="color:var(--muted); line-height:1.65;">${app.fullDesc}</p>
+              <p style="color:var(--muted); font-size:0.9rem;"><strong>Requirements:</strong> ${app.requirements}</p>
+            </div>
+            <div>
+              <h3 style="margin-top:0;">What's new</h3>
+              <ul style="color:var(--muted); line-height:1.7; padding-left:18px; margin-top:6px;">
+                ${(app.changelog || []).map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:20px; background:rgba(0,0,0,0.28);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-bottom:4px;">SHA-256 CHECKSUM</div>
+                <code style="font-size:0.84rem; word-break:break-all;">${app.sha256}</code>
+              </div>
+              <button class="btn btn-ghost" onclick="navigator.clipboard.writeText('${app.sha256}'); this.textContent='Copied!';">Copy Hash</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
